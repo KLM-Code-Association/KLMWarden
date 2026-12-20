@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KLMWarden",
+  "version": "0.2.0",
+  "identifier": "dev.klmwarden.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "KLMWarden",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 800,
+        "minHeight": 620,
+        "center": true,
+        "resizable": true,
+        "backgroundColor": "#101114"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' asset: data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "appimage",
+      "deb",
+      "rpm"
+    ],
+    "category": "Utility",
+    "shortDescription": "Local-first password vault interface",
+    "longDescription": "Local encrypted password manager with CSV import, password management, and security review."
+  }
+}
