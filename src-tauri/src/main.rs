@@ -62,7 +62,7 @@ fn aad() -> Vec<u8> { format!("KLMWarden vault format {FORMAT_VERSION}; Argon2id
 fn encrypt(data: &VaultData, key: &[u8; KEY_LEN], nonce: &[u8]) -> Result<Vec<u8>, String> {
     let cipher = XChaCha20Poly1305::new_from_slice(key).map_err(|_| "Invalid encryption key")?;
     let plain = Zeroizing::new(serde_json::to_vec(data).map_err(|_| "Could not serialize vault")?);
-    cipher.encrypt(XNonce::from_slice(nonce), Payload { msg: &plain, aad: &aad() }).map_err(|_| "Could not encrypt vault")
+    cipher.encrypt(XNonce::from_slice(nonce), Payload { msg: &plain, aad: &aad() }).map_err(|_| "Could not encrypt vault".to_string())
 }
 fn decrypt(envelope: &Envelope, password: &str) -> Result<(Zeroizing<[u8; KEY_LEN]>, [u8; SALT_LEN], VaultData), String> {
     if envelope.format != FORMAT_VERSION || envelope.kdf != "Argon2id" { return Err("Unsupported vault format".into()); }

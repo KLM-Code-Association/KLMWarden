@@ -2,12 +2,6 @@
 
 KLMWarden is a local-first desktop password manager built with Tauri 2, Svelte, and Rust.
 
-## Project status
-
-This repository is an early development MVP and has not undergone an independent security audit. Treat it as experimental software, use only test credentials while evaluating it, and do not rely on it to protect real accounts yet.
-
-KLMWarden is a local-first desktop password manager built with Tauri 2, Svelte, and Rust.
-
 ## Run on Linux
 
 Install the Tauri Linux prerequisites for your distribution, plus Node.js (20+) and Rust stable. On Debian/Ubuntu, the main native packages include `build-essential`, `curl`, `wget`, `file`, `pkg-config`, `libssl-dev`, `libxdo-dev`, `librsvg2-dev`, `patchelf`, `libwebkit2gtk-4.1-dev`, and `libayatana-appindicator3-dev`.

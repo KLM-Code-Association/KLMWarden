@@ -3,6 +3,3 @@ dist/
 src-tauri/target/
 *.log
 .env
-target/
-.env.*
-!.env.example
